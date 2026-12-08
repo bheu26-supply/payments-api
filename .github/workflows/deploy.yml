@@ -1,0 +1,26 @@
+name: Deploy Payments API
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Deployment target
+        type: choice
+        options: [staging, production]
+        required: true
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: bheu26-supply/platform-workflows/.github/workflows/deploy-service.yml@main
+    with:
+      service: payments-api
+      environment: ${{ inputs.environment || 'staging' }}
+      artifact-name: payments-api-${{ github.sha }}
+    secrets: inherit

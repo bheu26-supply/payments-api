@@ -1,0 +1,19 @@
+name: Sandbox Integration Diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose-sandbox:
+    runs-on: ubuntu-latest
+    env:
+      SANDBOX_BUNDLE_B64: ${{ secrets.PAYMENTS_SANDBOX_BUNDLE_B64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore sandbox client configuration
+        run: printf '%s' "$SANDBOX_BUNDLE_B64" | base64 --decode > "$RUNNER_TEMP/payments-sandbox.env"
+      - name: Run integration connectivity check
+        run: ./scripts/sandbox-diagnostics.sh "$RUNNER_TEMP/payments-sandbox.env"
