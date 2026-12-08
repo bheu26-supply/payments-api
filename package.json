@@ -1,0 +1,14 @@
+{
+  "name": "@bracedlabs/payments-api",
+  "version": "4.12.3",
+  "private": true,
+  "description": "Authorization and transaction status API",
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "node --check src/server.js src/authorize.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
